@@ -23,31 +23,67 @@ export default function GenerateLink() {
   };
 
   return (
-    <div className="flex flex-col gap-2">
-      <input
-        placeholder="Contract Address"
-        value={contract}
-        onChange={(e) => setContract(e.target.value)}
-        className="border p-2"
-      />
-      <input
-        placeholder="Method Name"
-        value={method}
-        onChange={(e) => setMethod(e.target.value)}
-        className="border p-2"
-      />
-      <input
-        placeholder='Params as JSON array e.g. ["0xabc", 1000]'
-        value={params}
-        onChange={(e) => setParams(e.target.value)}
-        className="border p-2"
-      />
-      <button
-        onClick={generateLink}
-        className="bg-blue-600 text-white px-4 py-2 rounded"
-      >
-        Generate Link
-      </button>
+    <div className="phantom-card p-6">
+      <div className="text-center mb-6">
+        <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <span className="text-2xl">✨</span>
+        </div>
+        <h2 className="phantom-text-primary text-lg font-bold mb-2">
+          Generate Transaction Link
+        </h2>
+        <p className="phantom-text-secondary">
+          Create a shareable link for any smart contract interaction
+        </p>
+      </div>
+      
+      <div className="space-y-5">
+        <div>
+          <label className="phantom-label block">
+            Contract Address
+          </label>
+          <input
+            placeholder="0x..."
+            value={contract}
+            onChange={(e) => setContract(e.target.value)}
+            className="phantom-input"
+          />
+        </div>
+        
+        <div>
+          <label className="phantom-label block">
+            Method Name
+          </label>
+          <input
+            placeholder="transfer"
+            value={method}
+            onChange={(e) => setMethod(e.target.value)}
+            className="phantom-input"
+          />
+        </div>
+        
+        <div>
+          <label className="phantom-label block">
+            Parameters (JSON Array)
+          </label>
+          <input
+            placeholder='["0xabc", 1000]'
+            value={params}
+            onChange={(e) => setParams(e.target.value)}
+            className="phantom-input"
+          />
+          <p className="phantom-text-secondary text-sm mt-2">
+            Enter parameters as a JSON array
+          </p>
+        </div>
+        
+        <button
+          onClick={generateLink}
+          disabled={!contract || !method}
+          className="phantom-button w-full"
+        >
+          Generate Link
+        </button>
+      </div>
     </div>
   );
 }
