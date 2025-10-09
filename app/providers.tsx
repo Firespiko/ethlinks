@@ -13,7 +13,7 @@ const config = getDefaultConfig({
   appName: "EthLinks",
   projectId: "972838751967eab5e759735455491e0c", // from cloud.walletconnect.com
   chains: [sepolia],
-  ssr: true, // because Next.js
+  ssr: false, // because Next.js
 });
 
 const queryClient = new QueryClient();
