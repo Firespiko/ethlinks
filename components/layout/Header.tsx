@@ -8,7 +8,7 @@ export default function Header() {
               Linkio
             </div>
             <Link href="/linkpage" className="phantom-button">
-              Create+
+              Create
             </Link>
           </header>
   );
