@@ -93,9 +93,9 @@ We welcome contributions! Please:
 **Project Team:**
 
 - **[Aakash-Sriram](https://github.com/Aakash-Sriram)** 
-- **[]()**
-- **[]()**
-- **[]()**
+- **[Firespiko](https://github.com/Firespiko)**
+- **[xchezi](https://github.com/xchezi)**
+- **[Ajay-Subramani](https://github.com/Ajay-Subramani)**
   
 
 ## License
