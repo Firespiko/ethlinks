@@ -30,34 +30,74 @@ Notes:
 - Token amounts may require adjustment based on token decimals (e.g., multiply by 10^18 for 18‑decimal tokens).
 - The NFT minting parameter order depends on the contract; verify ABI before calling.
 
-## Suggested implementation (high level)
+## Architecture Flow
 
-- Use Ethers.js for contract interactions:
-  - Connect provider: window.ethereum -> new ethers.providers.Web3Provider(window.ethereum)
-  - Get signer: provider.getSigner()
-  - Create contract instance: new ethers.Contract(address, abi, signer)
-  - Call write methods: await contract.transfer(to, amount), await contract.approve(spender, amount), await contract.mintNFT(metadataUrl)
+![alt text](public/image.png)
 
-- Handle gas estimation, errors, and confirmations in your UI.
+### Tech Stack
+
+- **Frontend**: Next.js 14, TypeScript, Tailwind CSS
+- **Wallet Integration**: RainbowKit, Wagmi, Viem
+- **Blockchain**: Ethereum-compatible networks
+- **Styling**: Glassmorphism UI with animated backgrounds
+
+## Development
+
+### Prerequisites
+
+- Node.js 18+
+- MetaMask or compatible Web3 wallet
+
+### Setup
+
+```bash
+npm install
+npm run dev
+```
+
+### Usage
+
+1. Fill in contract address, method name, and parameters
+2. Click "Generate Link" to create shareable transaction URL
+3. Share the link with others
+4. Recipients click link, connect wallet, and execute transaction
+
+## Security Considerations
+
+- **Input Validation**: All contract addresses and parameters are validated
+- **ABI Safety**: Uses minimal ABI with proper type checking
+- **Network Security**: Transactions require user confirmation via wallet
+- **No Private Keys**: App never handles or stores private keys
 
 ## Testing
 
-- Use a local testnet (Hardhat or Ganache) or public testnets (Goerli, Sepolia).
-- Replace mock addresses with deployed contract addresses on the chosen network.
-- Add unit and integration tests to cover ABI calls, parameter validation, and error cases.
+Use public testnets for safe testing:
 
-## Security & production notes
+- **Sepolia**: Recommended for development
+- **Goerli**: Alternative testnet
+- **Local**: Hardhat/Ganache for local development
 
-- Never commit private keys or mnemonic phrases.
-- Validate and sanitize all user inputs (addresses, amounts, URLs).
-- Confirm correct ABI and method signatures before sending transactions.
-- Consider using meta‑transactions, contract wallets, and safe patterns for production.
+Replace mock addresses with actual deployed contracts on your chosen network.
 
 ## Contributing
 
-- Open issues or PRs with improvements, example scripts, or additional mock data.
-- Add minimal reproducible examples when reporting issues.
+We welcome contributions! Please:
+
+1. Fork the repository
+2. Create a feature branch
+3. Submit a pull request with clear description
+4. Ensure all tests pass
+
+## Contributors
+
+**Project Team:**
+
+- **[Aakash-Sriram](https://github.com/Aakash-Sriram)** 
+- **[Firespiko](https://github.com/Firespiko)**
+- **[xchezi](https://github.com/xchezi)**
+- **[Ajay-Subramani](https://github.com/Ajay-Subramani)**
+  
 
 ## License
 
-MIT
+MIT License - see LICENSE file for details.
