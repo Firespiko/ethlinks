@@ -1,41 +1,34 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function GenerateLink() {
   const [contract, setContract] = useState("");
   const [method, setMethod] = useState("");
   const [params, setParams] = useState("");
+  const router = useRouter();
 
   const generateLink = () => {
     try {
-      const link = `${window.location.origin}/?tx=${encodeURIComponent(
-        JSON.stringify({
-          contract,
-          method,
-          params: JSON.parse(params),
-        })
+      const txData = {
+        contract,
+        method,
+        params: params ? JSON.parse(params) : []
+      };
+      
+      const link = `${window.location.origin}/execute?tx=${encodeURIComponent(
+        JSON.stringify(txData)
       )}`;
+      
       navigator.clipboard.writeText(link);
-      alert("Link copied!");
+      alert("Link copied to clipboard!");
     } catch {
-      alert("Invalid JSON for params!");
+      alert("Invalid JSON for parameters!");
     }
   };
 
   return (
     <div className="phantom-card p-6">
-      <div className="text-center mb-6">
-        <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <span className="text-2xl">✨</span>
-        </div>
-        <h2 className="phantom-text-primary text-lg font-bold mb-2">
-          Generate Transaction Link
-        </h2>
-        <p className="phantom-text-secondary">
-          Create a shareable link for any smart contract interaction
-        </p>
-      </div>
-      
       <div className="space-y-5">
         <div>
           <label className="phantom-label block">
@@ -66,13 +59,13 @@ export default function GenerateLink() {
             Parameters (JSON Array)
           </label>
           <input
-            placeholder='["0xabc", 1000]'
+            placeholder='["0xabc...", 1000]'
             value={params}
             onChange={(e) => setParams(e.target.value)}
             className="phantom-input"
           />
           <p className="phantom-text-secondary text-sm mt-2">
-            Enter parameters as a JSON array
+            Enter parameters as a JSON array. Leave empty for no parameters.
           </p>
         </div>
         
