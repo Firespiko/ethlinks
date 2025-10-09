@@ -91,11 +91,11 @@ We welcome contributions! Please:
 ## Contributors
 
 **Project Team:**
-
-- **[Aakash-Sriram](https://github.com/Aakash-Sriram)** 
 - **[Firespiko](https://github.com/Firespiko)**
-- **[xchezi](https://github.com/xchezi)**
 - **[Ajay-Subramani](https://github.com/Ajay-Subramani)**
+- **[Aakash-Sriram](https://github.com/Aakash-Sriram)** 
+- **[xchezi](https://github.com/xchezi)**
+
   
 
 ## License
