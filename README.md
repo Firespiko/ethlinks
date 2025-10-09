@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EthLinks — Ethereum Interaction Prototype
 
-## Getting Started
+EthLinks is a small prototype demonstrating simple interactions with Ethereum smart contracts. It contains mock data and examples for ERC‑20 token transfers, ERC‑20 approvals, and basic NFT minting flows. Use this project as a starting point for building a UI or backend that interacts with Ethereum contracts using Ethers.js or Web3.js.
 
-First, run the development server:
+## Key features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Transfer ERC‑20 tokens between addresses
+- Approve ERC‑20 allowances for third‑party spending
+- Mint NFTs with a metadata URL
+- Example contract addresses and JSON parameters for testing
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quick start
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone or open this repository in VS Code.
+2. Connect a wallet (e.g., MetaMask) to your dApp or test script.
+3. Use Ethers.js or Web3.js to call contract methods using the example addresses and parameters in this README.
+4. Replace mock addresses and parameters with your contracts and real parameters before production use.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Example mock data
 
-## Learn More
+| Contract Address                          | Method   | Parameters (JSON Array)                                                                                       |
+|------------------------------------------|----------|----------------------------------------------------------------------------------------------------------------|
+| 0x4B0897b0513fdc7C541B6d9D7E929C4e5364D2dB | transfer | ["0xFaC21C837cA38f216a99beF44b9B29Ca25D82021", 5000]                                                         |
+| 0xAf31E15D7B76C62D45C9eeE5fd3E8E5c483f7f0c | mintNFT  | ["https://example.com/nft/1234", "0xA43fE9F5334b2DE7C9e1F6E77B2C7E6e2B35734B"]                                |
+| 0xdAC17F958D2ee523a2206206994597C13D831ec7 | approve  | ["0xE04f27EB70E025b7882Acae4CA7B80D95C1E5eB4", 100000]                                                        |
+| 0xa16081F360e3847006Db660bae1c6d1b2e17Ec2A | transfer | ["0x6Ee50F3C1CC11b151afF7bd2Ee98b3A82c710Cfa", 2500]                                                         |
+| 0x1234567890abcdef1234567890abcdef12345678 | transfer | ["0xabcdefabcdefabcdefabcdefabcdefabcdefabcd", 2000]                                                         |
 
-To learn more about Next.js, take a look at the following resources:
+Notes:
+- Token amounts may require adjustment based on token decimals (e.g., multiply by 10^18 for 18‑decimal tokens).
+- The NFT minting parameter order depends on the contract; verify ABI before calling.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Suggested implementation (high level)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Use Ethers.js for contract interactions:
+  - Connect provider: window.ethereum -> new ethers.providers.Web3Provider(window.ethereum)
+  - Get signer: provider.getSigner()
+  - Create contract instance: new ethers.Contract(address, abi, signer)
+  - Call write methods: await contract.transfer(to, amount), await contract.approve(spender, amount), await contract.mintNFT(metadataUrl)
 
-## Deploy on Vercel
+- Handle gas estimation, errors, and confirmations in your UI.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Testing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Use a local testnet (Hardhat or Ganache) or public testnets (Goerli, Sepolia).
+- Replace mock addresses with deployed contract addresses on the chosen network.
+- Add unit and integration tests to cover ABI calls, parameter validation, and error cases.
+
+## Security & production notes
+
+- Never commit private keys or mnemonic phrases.
+- Validate and sanitize all user inputs (addresses, amounts, URLs).
+- Confirm correct ABI and method signatures before sending transactions.
+- Consider using meta‑transactions, contract wallets, and safe patterns for production.
+
+## Contributing
+
+- Open issues or PRs with improvements, example scripts, or additional mock data.
+- Add minimal reproducible examples when reporting issues.
+
+## License
+
+MIT
