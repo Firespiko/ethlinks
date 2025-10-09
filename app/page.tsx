@@ -6,13 +6,13 @@ import { useAccount, useWriteContract } from "wagmi";
 import GenerateLink from "./CreateLink";
 
 export default function Home() {
-  const { address, isConnected } = useAccount();
+  const { isConnected } = useAccount();
   const { writeContract } = useWriteContract();
 
   const [txData, setTxData] = useState<{
     contract: string;
     method: string;
-    params: any[];
+    params: string[];
   } | null>(null);
 
   useEffect(() => {
