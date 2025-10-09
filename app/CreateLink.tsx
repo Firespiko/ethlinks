@@ -23,7 +23,7 @@ export default function GenerateLink() {
   };
 
   return (
-    <div className="phantom-card p-6">
+    <div className="phantom-card glass-card p-6">
       <div className="text-center mb-6">
         <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
           <span className="text-2xl">✨</span>
@@ -45,7 +45,7 @@ export default function GenerateLink() {
             placeholder="0x..."
             value={contract}
             onChange={(e) => setContract(e.target.value)}
-            className="phantom-input"
+            className="glass-input w-full"
           />
         </div>
         
@@ -57,7 +57,7 @@ export default function GenerateLink() {
             placeholder="transfer"
             value={method}
             onChange={(e) => setMethod(e.target.value)}
-            className="phantom-input"
+            className="glass-input w-full"
           />
         </div>
         
@@ -69,7 +69,7 @@ export default function GenerateLink() {
             placeholder='["0xabc", 1000]'
             value={params}
             onChange={(e) => setParams(e.target.value)}
-            className="phantom-input"
+            className="glass-input w-full"
           />
           <p className="phantom-text-secondary text-sm mt-2">
             Enter parameters as a JSON array

@@ -65,6 +65,14 @@ export default function Home() {
         <div className="floating-blob blob-3"></div>
       </div>
 
+      {/* Large animated colorful shapes for depth */}
+      <div className="animated-bg" aria-hidden>
+        <div className="floating-shape shape-1"></div>
+        <div className="floating-shape shape-2"></div>
+        <div className="floating-shape shape-3"></div>
+        <div className="floating-shape shape-4"></div>
+      </div>
+
       <div className="max-w-lg mx-auto space-y-8 pt-12">
         {/* Hero Section */}
         <div className="text-center space-y-4">
@@ -77,7 +85,7 @@ export default function Home() {
         </div>
 
         {/* Connect Wallet Section */}
-        <div className="phantom-card p-8 text-center">
+  <div className="phantom-card glass-card p-8 text-center">
           <div className="mb-4">
             <h3 className="phantom-text-primary text-lg font-semibold mb-2 ">
               Connect Your Wallet
@@ -100,7 +108,7 @@ export default function Home() {
           </>
         ) : (
           /* Transaction Details */
-          <div className="phantom-card p-6">
+          <div className="phantom-card glass-card p-6">
             <div className="text-center mb-6">
               <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <span className="text-3xl">✓</span>
