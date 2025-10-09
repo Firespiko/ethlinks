@@ -1,43 +1,30 @@
-// app/page.tsx
-"use client";
-
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+import TestimonialsSection from '@/components/HomePageComponents/TestimonilasSection';
+import StatsSection from '@/components/HomePageComponents/StatsSection';
+import CtaSection from '@/components/HomePageComponents/CtaSection';
+import Link from 'next/link';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen p-6 relative">
-      {/* Optional: keep your animated background elements if you have them */}
+    <>
+      {/* Animated background from globals.css */}
+      <div className="animated-bg">
+        <div className="floating-shape shape-1"></div>
+        <div className="floating-shape shape-2"></div>
+        <div className="floating-shape shape-3"></div>
+        <div className="floating-shape shape-4"></div>
+      </div>
 
-      <div className="max-w-lg mx-auto space-y-8 pt-12">
-        
-
-        {/* <div className="phantom-card glass-card p-8 text-center">
-          <h3 className="phantom-text-primary text-lg font-semibold mb-2">
-            Connect Your Wallet
-          </h3>
-          <p className="phantom-text-secondary mb-4">
-            Get started by connecting your Web3 wallet
-          </p>
-          <div className="flex justify-center">
-            <ConnectButton />
-          </div>
-        </div> */}
-
-        <div className="text-center">
-          <a
-            href="/create"
-            className="phantom-button inline-block px-6 py-3"
-          >
-            Create Your First Link →
-          </a>
-        </div>
-
-        <div className="text-center pt-8">
-          <p className="phantom-text-secondary text-sm">
-            EthLinks — Open Ethereum actions via shareable links
-          </p>
+     <div className="min-h-screen relative">
+        <div className="container mx-auto px-4 py-8 relative z-10 w-[90%] max-w-[100%]">
+          <Header />
+          <TestimonialsSection />
+          <CtaSection />
+          <StatsSection />
+          <Footer />
         </div>
       </div>
-    </main>
+    </>
   );
 }

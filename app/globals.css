@@ -2,11 +2,11 @@
 
 :root {
   --background: #f8f6ff;
-  --foreground: #2a2a3a;
+  --foreground: #22222e;
   --phantom-purple: #ab9ff2;
   --phantom-light-purple: #e6e3ff;
-  --phantom-text-dark: #4a4a5a;
-  --phantom-text-light: #7a7a8a;
+  --phantom-text-dark: #1b1b20;
+  --phantom-text-light: #262629;
   --phantom-card: #ffffff;
   --phantom-border: #e8e6ff;
 }
@@ -43,7 +43,7 @@ body {
   border-radius: 16px;
   padding: 16px 20px;
   color: var(--foreground);
-  font-size: 16px;
+  font-size: 20px;
   transition: all 0.2s ease;
   width: 100%;
 }
@@ -65,7 +65,7 @@ body {
   padding: 16px 32px;
   color: white;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 25px;
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: 0 4px 16px rgba(171, 159, 242, 0.3);
@@ -93,7 +93,7 @@ body {
 
 .phantom-text-secondary {
   color: var(--phantom-text-light);
-  font-size: 14px;
+  font-size: 20px;
 }
 
 .phantom-text-accent {
@@ -103,7 +103,7 @@ body {
 
 .phantom-label {
   color: var(--phantom-text-dark);
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -126,7 +126,7 @@ body {
 
 .phantom-subtitle {
   color: var(--phantom-text-light);
-  font-size: 18px;
+  font-size: 24px;
   line-height: 1.6;
   text-align: center;
 }
@@ -354,7 +354,7 @@ body {
 
 /* Make existing phantom cards adopt a subtle glass look when combined with .glass-card */
 .phantom-card.glass-card {
-  background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.1));
+  background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255, 255, 255, 0.336));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.3);
