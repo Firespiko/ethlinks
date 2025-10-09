@@ -7,7 +7,7 @@ export default function Header() {
             <div className="text-2xl font-bold phantom-gradient-text">
               Linkio
             </div>
-            <Link href="/linkpage" className="phantom-button">
+            <Link href="/create" className="phantom-button">
               Create
             </Link>
           </header>
